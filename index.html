@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tax Calc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <main class="app">
+      <div class="sticky-top">
+        <header class="brand">
+          <p class="brand-name">Tax Calc</p>
+          <p class="brand-tagline">New vs old regime, tax year 2026–27.</p>
+        </header>
+
+        <form class="inputs" id="form" novalidate>
+          <label class="field">
+            <span class="field-label">Annual salary</span>
+            <div class="field-control">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="salary" type="text" inputmode="numeric" autocomplete="off" value="15,00,000" />
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Other income</span>
+            <div class="field-control">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="other" type="text" inputmode="numeric" autocomplete="off" value="0" />
+            </div>
+          </label>
+
+          <div class="field">
+            <div class="field-heading">
+              <span class="field-label">Age</span>
+              <div class="tenure-toggle" role="group" aria-label="Age group">
+                <button type="button" class="toggle-btn is-active" data-age="below60">Below 60</button>
+                <button type="button" class="toggle-btn" data-age="senior">60–79</button>
+                <button type="button" class="toggle-btn" data-age="superSenior">80+</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="field-label section-label">Old regime only</p>
+
+          <label class="field">
+            <span class="field-label">80C · max 1.5L</span>
+            <div class="field-control">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="d80c" type="text" inputmode="numeric" autocomplete="off" value="0" />
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">80D health insurance</span>
+            <div class="field-control">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="d80d" type="text" inputmode="numeric" autocomplete="off" value="0" />
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Home loan interest · max 2L</span>
+            <div class="field-control">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="loan" type="text" inputmode="numeric" autocomplete="off" value="0" />
+            </div>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Other deductions</span>
+            <div class="field-control">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="dother" type="text" inputmode="numeric" autocomplete="off" value="0" />
+            </div>
+          </label>
+        </form>
+      </div>
+
+      <section class="compare" aria-label="Regime comparison">
+        <p class="verdict" id="verdict"></p>
+        <div class="results-row" role="radiogroup" aria-label="Tax regime">
+          <button type="button" class="results is-selected" id="newCard" role="radio" aria-checked="true" data-regime="new">
+            <div class="result-hero">
+              <p class="result-label">New regime <span class="pick" id="newPick">Selected</span></p>
+              <p class="result-emi" id="newTotal">₹0</p>
+            </div>
+            <dl class="result-meta" id="newMeta"></dl>
+          </button>
+          <button type="button" class="results" id="oldCard" role="radio" aria-checked="false" data-regime="old">
+            <div class="result-hero">
+              <p class="result-label">Old regime <span class="pick" id="oldPick">Select</span></p>
+              <p class="result-emi" id="oldTotal">₹0</p>
+            </div>
+            <dl class="result-meta" id="oldMeta"></dl>
+          </button>
+        </div>
+
+        <aside class="results takehome" id="takehome">
+          <div class="result-hero">
+            <p class="result-label">Monthly in-hand <span id="takehomeRegime"></span></p>
+            <p class="result-emi" id="monthlyValue">₹0</p>
+            <p class="overall" id="overallValue">Overall ₹0</p>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="usePf" checked />
+            <span>Monthly PF</span>
+            <div class="field-control compact">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="pf" type="text" inputmode="numeric" autocomplete="off" value="3,600" />
+            </div>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="usePt" checked />
+            <span>Monthly professional tax</span>
+            <div class="field-control compact">
+              <span class="prefix" aria-hidden="true">₹</span>
+              <input id="pt" type="text" inputmode="numeric" autocomplete="off" value="200" />
+            </div>
+          </label>
+
+          <dl class="result-meta" id="takehomeMeta"></dl>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
