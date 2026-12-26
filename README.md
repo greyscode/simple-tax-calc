@@ -13,7 +13,7 @@ The calculator saves preferences in the browser's `localStorage`. Values are sco
 | `tax-calc-state` | Salary, other income, deductions, monthly PF and professional tax amounts, whether PF and professional tax are included, age group, and selected tax regime |
 | `tax-theme` | Appearance preference: `auto`, `light`, or `dark` |
 
-The calculator restores these values when reopened and saves changes as you edit. To reset them, clear this app's site data or remove these keys from `localStorage` in the browser developer console. If browser storage is unavailable, the calculator still works but preferences won't persist.
+The calculator restores these values when reopened and saves changes as you edit. **Reset** restores the default income, deductions, age group, regime, PF settings, and Auto appearance, then saves those defaults. To remove saved preferences entirely, clear the app's site data or remove the keys from `localStorage` in the browser developer console. If browser storage is unavailable, the calculator still works but preferences won't persist.
 
 ## New regime (default, s.202)
 

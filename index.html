@@ -18,11 +18,13 @@
             <p class="brand-tagline">A clearer view of your income tax.</p>
           </div>
         </div>
-        <div class="segmented appearance" id="theme-toggle" role="group" aria-label="Appearance" data-active="auto">
-          <span class="segmented-thumb" aria-hidden="true"></span>
-          <button type="button" class="toggle-btn" data-theme="light" aria-pressed="false">Light</button>
-          <button type="button" class="toggle-btn" data-theme="dark" aria-pressed="false">Dark</button>
-          <button type="button" class="toggle-btn is-active" data-theme="auto" aria-pressed="true">Auto</button>
+        <div class="brand-actions">
+          <div class="segmented appearance" id="theme-toggle" role="group" aria-label="Appearance" data-active="auto">
+            <span class="segmented-thumb" aria-hidden="true"></span>
+            <button type="button" class="toggle-btn" data-theme="light" aria-pressed="false">Light</button>
+            <button type="button" class="toggle-btn" data-theme="dark" aria-pressed="false">Dark</button>
+            <button type="button" class="toggle-btn is-active" data-theme="auto" aria-pressed="true">Auto</button>
+          </div>
         </div>
       </header>
 
@@ -33,13 +35,16 @@
               <h2>Your income</h2>
               <span>Tax year 2026–27</span>
             </div>
-            <label class="field">
-              <span class="field-label">Annual salary</span>
-              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="salary" type="text" inputmode="numeric" autocomplete="off" value="15,00,000" /></div>
-            </label>
+            <div class="field">
+              <div class="field-heading">
+                <label class="field-label" for="salary">Annual salary</label>
+                <button type="button" class="reset-btn" id="reset-inputs">Reset</button>
+              </div>
+              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="salary" type="text" inputmode="numeric" autocomplete="off" value="20,00,000" /></div>
+            </div>
             <label class="field">
               <span class="field-label">Other income</span>
-              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="other" type="text" inputmode="numeric" autocomplete="off" value="0" /></div>
+              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="other" type="text" inputmode="numeric" autocomplete="off" value="" /></div>
             </label>
             <div class="field">
               <div class="field-heading">
@@ -55,19 +60,19 @@
             <p class="field-label section-label">Old regime deductions</p>
             <label class="field">
               <span class="field-label">80C <span class="field-hint">up to ₹1.5L</span></span>
-              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="d80c" type="text" inputmode="numeric" autocomplete="off" value="0" /></div>
+              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="d80c" type="text" inputmode="numeric" autocomplete="off" value="" /></div>
             </label>
             <label class="field">
               <span class="field-label">80D health insurance</span>
-              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="d80d" type="text" inputmode="numeric" autocomplete="off" value="0" /></div>
+              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="d80d" type="text" inputmode="numeric" autocomplete="off" value="" /></div>
             </label>
             <label class="field">
               <span class="field-label">Home loan interest <span class="field-hint">up to ₹2L</span></span>
-              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="loan" type="text" inputmode="numeric" autocomplete="off" value="0" /></div>
+              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="loan" type="text" inputmode="numeric" autocomplete="off" value="" /></div>
             </label>
             <label class="field">
               <span class="field-label">Other deductions</span>
-              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="dother" type="text" inputmode="numeric" autocomplete="off" value="0" /></div>
+              <div class="field-control"><span class="prefix" aria-hidden="true">₹</span><input id="dother" type="text" inputmode="numeric" autocomplete="off" value="" /></div>
             </label>
           </form>
           <p class="input-note">Standard deduction is applied automatically. Deductions above apply to the old regime.</p>
@@ -107,7 +112,7 @@
                 <p class="overall" id="overallValue">Overall ₹0</p>
               </div>
               <div class="deductions-controls">
-                <label class="check-row"><input type="checkbox" id="usePf" checked /><span>Monthly PF</span><span class="field-control compact"><span class="prefix" aria-hidden="true">₹</span><input id="pf" type="text" inputmode="numeric" autocomplete="off" value="3,600" /></span></label>
+                <label class="check-row"><input type="checkbox" id="usePf" checked /><span>Monthly PF</span><span class="field-control compact"><span class="prefix" aria-hidden="true">₹</span><input id="pf" type="text" inputmode="numeric" autocomplete="off" value="6,000" /></span></label>
                 <label class="check-row"><input type="checkbox" id="usePt" checked /><span>Professional tax</span><span class="field-control compact"><span class="prefix" aria-hidden="true">₹</span><input id="pt" type="text" inputmode="numeric" autocomplete="off" value="200" /></span></label>
               </div>
             </div>

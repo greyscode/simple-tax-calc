@@ -27,6 +27,39 @@ var ageGroup = "below60";
 var selectedRegime = "new";
 var amountIds = ["salary", "other", "d80c", "d80d", "loan", "dother", "pf", "pt"];
 var TAX_STATE_KEY = "tax-calc-state";
+var DEFAULT_INPUTS = {
+  salary: "20,00,000",
+  other: "",
+  d80c: "",
+  d80d: "",
+  loan: "",
+  dother: "",
+  pf: "6,000",
+  pt: "200"
+};
+
+function syncAgeToggle() {
+  var ageToggle = document.querySelector(".age-toggle");
+  ageToggle.dataset.active = ageGroup;
+  ageToggle.querySelectorAll(".toggle-btn").forEach(function (button) {
+    var active = button.dataset.age === ageGroup;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function resetInputs() {
+  amountIds.forEach(function (id) {
+    document.getElementById(id).value = DEFAULT_INPUTS[id];
+  });
+  document.getElementById("usePf").checked = true;
+  document.getElementById("usePt").checked = true;
+  ageGroup = "below60";
+  selectedRegime = "new";
+  syncAgeToggle();
+  setTheme("auto");
+  render();
+}
 
 function loadState() {
   try {
@@ -72,13 +105,7 @@ function restoreState() {
   if (typeof state.usePf === "boolean") document.getElementById("usePf").checked = state.usePf;
   if (typeof state.usePt === "boolean") document.getElementById("usePt").checked = state.usePt;
 
-  var ageToggle = document.querySelector(".age-toggle");
-  ageToggle.dataset.active = ageGroup;
-  ageToggle.querySelectorAll(".toggle-btn").forEach(function (button) {
-    var active = button.dataset.age === ageGroup;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", active ? "true" : "false");
-  });
+  syncAgeToggle();
 }
 
 function money(n) {
@@ -299,6 +326,11 @@ themeToggle.querySelectorAll(".toggle-btn").forEach(function (button) {
 var savedTheme = "auto";
 try { savedTheme = localStorage.getItem("tax-theme") || "auto"; } catch (error) { /* Keep the system appearance. */ }
 setTheme(savedTheme);
+
+var resetInputsButton = document.getElementById("reset-inputs");
+resetInputsButton.addEventListener("click", function () {
+  resetInputs();
+});
 
 restoreState();
 amountIds.forEach(function (id) {
