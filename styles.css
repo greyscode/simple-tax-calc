@@ -60,7 +60,9 @@ body {
 button, input { color: inherit; font: inherit; letter-spacing: inherit; }
 .app { width: min(1320px,100%); margin: 0 auto; }
 .brand { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:0 0 1.2rem; padding:.3rem .2rem; }
-.brand-copy { display:grid; gap:.12rem; }
+.brand-copy { display:flex; align-items:center; gap:.65rem; min-width:0; }
+.brand-text { display:grid; gap:.12rem; min-width:0; }
+.brand-icon { display:block; width:2.45rem; height:2.45rem; flex:0 0 auto; object-fit:contain; }
 .brand-name { margin:0; font:700 clamp(1.65rem,3vw,2rem)/1.1 var(--font-display); letter-spacing:-.035em; }
 .brand-tagline { margin:0; color:var(--label-2); font-size:.94rem; }
 .workspace { display:grid; grid-template-columns:minmax(280px,350px) minmax(0,1fr); gap:1.2rem; align-items:start; }
@@ -140,6 +142,9 @@ button, input { color: inherit; font: inherit; letter-spacing: inherit; }
 .takehome-meta dt { font-size:.7rem; }
 .takehome-meta dd { text-align:left; }
 .disclaimer { margin:.1rem .15rem 0; }
+.icon-attribution-wrap { padding:.85rem .2rem .2rem; text-align:right; }
+.icon-attribution { color:var(--label-3); font-size:.7rem; text-decoration-color:currentColor; text-underline-offset:2px; }
+.icon-attribution:hover { color:var(--label-2); }
 :focus-visible { outline:3px solid var(--accent-ring); outline-offset:3px; }
 @media (max-width:850px) {
   body { padding:1rem; }

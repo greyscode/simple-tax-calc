@@ -5,14 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <title>Tax Calc</title>
+    <link rel="icon" type="image/png" href="media/money.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app">
       <header class="brand">
         <div class="brand-copy">
-          <p class="brand-name">Tax Calc</p>
-          <p class="brand-tagline">A clearer view of your income tax.</p>
+          <img class="brand-icon" src="media/money.png" alt="" />
+          <div class="brand-text">
+            <p class="brand-name">Tax Calc</p>
+            <p class="brand-tagline">A clearer view of your income tax.</p>
+          </div>
         </div>
         <div class="segmented appearance" id="theme-toggle" role="group" aria-label="Appearance" data-active="auto">
           <span class="segmented-thumb" aria-hidden="true"></span>
@@ -112,6 +116,9 @@
           <p class="disclaimer">Estimates use the standard tax slabs and may not include special-rate income. For planning only.</p>
         </section>
       </div>
+      <footer class="icon-attribution-wrap">
+        <a class="icon-attribution" href="https://www.flaticon.com/free-icons/salary" title="salary icons" target="_blank" rel="noopener noreferrer">Salary icons created by kerismaker - Flaticon</a>
+      </footer>
     </main>
     <script src="script.js"></script>
   </body>
