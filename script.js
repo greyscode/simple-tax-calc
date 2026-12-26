@@ -113,10 +113,12 @@ function metaRow(label, value) {
 
 function fillCard(prefix, r, sd, deductions, taxable) {
   document.getElementById(prefix + "Total").textContent = money(r.total);
+  var glance = "";
+  glance += metaRow("Taxable income", money(taxable));
+  glance += metaRow("Standard deduction", "− " + money(sd));
+  glance += metaRow("Deductions", "− " + money(deductions));
+  document.getElementById(prefix + "Meta").innerHTML = glance;
   var html = "";
-  html += metaRow("Standard deduction", "− " + money(sd));
-  html += metaRow("Deductions", "− " + money(deductions));
-  html += metaRow("Taxable income", money(taxable));
   for (var i = 0; i < r.rows.length; i++) {
     var row = r.rows[i];
     var to = row[1] === Infinity ? "above" : money(row[1]);
@@ -126,7 +128,7 @@ function fillCard(prefix, r, sd, deductions, taxable) {
   html += metaRow("Rebate", "− " + money(r.rebate));
   html += metaRow("Surcharge", money(r.surcharge));
   html += metaRow("Cess 4%", money(r.cess));
-  document.getElementById(prefix + "Meta").innerHTML = html;
+  document.getElementById(prefix + "Breakdown").innerHTML = html;
 }
 
 function render() {
@@ -152,8 +154,8 @@ function render() {
   var newOn = selectedRegime === "new";
   newCard.classList.toggle("is-selected", newOn);
   oldCard.classList.toggle("is-selected", !newOn);
-  newCard.setAttribute("aria-checked", newOn ? "true" : "false");
-  oldCard.setAttribute("aria-checked", newOn ? "false" : "true");
+  newCard.querySelector("[data-regime]").setAttribute("aria-checked", newOn ? "true" : "false");
+  oldCard.querySelector("[data-regime]").setAttribute("aria-checked", newOn ? "false" : "true");
   document.getElementById("newPick").textContent = newOn ? "Selected" : "Select";
   document.getElementById("oldPick").textContent = newOn ? "Select" : "Selected";
 
@@ -200,24 +202,48 @@ document.getElementById("form").addEventListener("input", onAmountInput);
 document.getElementById("takehome").addEventListener("input", onAmountInput);
 document.getElementById("takehome").addEventListener("change", render);
 
-document.getElementById("newCard").addEventListener("click", function () {
+document.querySelector('[data-regime="new"]').addEventListener("click", function () {
   selectedRegime = "new";
   render();
 });
-document.getElementById("oldCard").addEventListener("click", function () {
+document.querySelector('[data-regime="old"]').addEventListener("click", function () {
   selectedRegime = "old";
   render();
 });
 
-document.querySelectorAll(".toggle-btn").forEach(function (btn) {
+document.querySelectorAll(".age-toggle .toggle-btn").forEach(function (btn) {
   btn.addEventListener("click", function () {
     ageGroup = btn.getAttribute("data-age");
-    document.querySelectorAll(".toggle-btn").forEach(function (b) {
-      b.classList.toggle("is-active", b === btn);
+    var group = btn.closest(".age-toggle");
+    group.dataset.active = ageGroup;
+    group.querySelectorAll(".toggle-btn").forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
     render();
   });
 });
+
+var themeToggle = document.getElementById("theme-toggle");
+function setTheme(theme) {
+  var valid = theme === "light" || theme === "dark" ? theme : "auto";
+  document.documentElement.dataset.theme = valid;
+  themeToggle.dataset.active = valid;
+  themeToggle.querySelectorAll(".toggle-btn").forEach(function (button) {
+    var active = button.dataset.theme === valid;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  try { localStorage.setItem("tax-theme", valid); } catch (error) { /* Storage can be unavailable in private contexts. */ }
+}
+
+themeToggle.querySelectorAll(".toggle-btn").forEach(function (button) {
+  button.addEventListener("click", function () { setTheme(button.dataset.theme); });
+});
+var savedTheme = "auto";
+try { savedTheme = localStorage.getItem("tax-theme") || "auto"; } catch (error) { /* Keep the system appearance. */ }
+setTheme(savedTheme);
 
 amountIds.forEach(function (id) {
   formatAmountInput(document.getElementById(id));
