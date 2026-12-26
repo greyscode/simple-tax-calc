@@ -26,6 +26,60 @@ var moneyFormat = new Intl.NumberFormat("en-IN", {
 var ageGroup = "below60";
 var selectedRegime = "new";
 var amountIds = ["salary", "other", "d80c", "d80d", "loan", "dother", "pf", "pt"];
+var TAX_STATE_KEY = "tax-calc-state";
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(TAX_STATE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveState() {
+  var state = { inputs: {}, ageGroup: ageGroup, selectedRegime: selectedRegime };
+  amountIds.forEach(function (id) {
+    state.inputs[id] = document.getElementById(id).value;
+  });
+  state.usePf = document.getElementById("usePf").checked;
+  state.usePt = document.getElementById("usePt").checked;
+  try {
+    localStorage.setItem(TAX_STATE_KEY, JSON.stringify(state));
+  } catch (error) {
+    // The calculator still works when storage is blocked or full.
+  }
+}
+
+function restoreState() {
+  var state = loadState();
+  if (!state || typeof state !== "object") return;
+
+  if (state.inputs && typeof state.inputs === "object") {
+    amountIds.forEach(function (id) {
+      if (typeof state.inputs[id] === "string") {
+        document.getElementById(id).value = state.inputs[id];
+      }
+    });
+  }
+
+  if (Object.prototype.hasOwnProperty.call(OLD_SLABS, state.ageGroup)) {
+    ageGroup = state.ageGroup;
+  }
+  if (state.selectedRegime === "new" || state.selectedRegime === "old") {
+    selectedRegime = state.selectedRegime;
+  }
+  if (typeof state.usePf === "boolean") document.getElementById("usePf").checked = state.usePf;
+  if (typeof state.usePt === "boolean") document.getElementById("usePt").checked = state.usePt;
+
+  var ageToggle = document.querySelector(".age-toggle");
+  ageToggle.dataset.active = ageGroup;
+  ageToggle.querySelectorAll(".toggle-btn").forEach(function (button) {
+    var active = button.dataset.age === ageGroup;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
 
 function money(n) {
   return moneyFormat.format(Math.round(n));
@@ -191,6 +245,7 @@ function render() {
   th += metaRow("Monthly in-hand", money(monthly));
   th += metaRow("Overall (12 months)", money(overall));
   document.getElementById("takehomeMeta").innerHTML = th;
+  saveState();
 }
 
 function onAmountInput(event) {
@@ -245,6 +300,7 @@ var savedTheme = "auto";
 try { savedTheme = localStorage.getItem("tax-theme") || "auto"; } catch (error) { /* Keep the system appearance. */ }
 setTheme(savedTheme);
 
+restoreState();
 amountIds.forEach(function (id) {
   formatAmountInput(document.getElementById(id));
 });
