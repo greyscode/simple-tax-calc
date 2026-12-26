@@ -1,8 +1,19 @@
 # Tax Calc
 
-Simple income-tax calculator for **tax year 2026–27** (1 April 2026 – 31 March 2027) under the Income-tax Act 2025. Open `index.html` in a browser.
+Simple income-tax calculator for **tax year 2026–27** (1 April 2026 – 31 March 2027) under the Income-tax Act 2025. Open `index.html` in a browser. The appearance can follow the system setting or be set to light or dark mode.
 
 Not tax advice. Special-rate income (listed capital gains, crypto) is not modelled.
+
+## Local storage
+
+The calculator saves preferences in the browser's `localStorage`. Values are scoped to the current browser profile and app origin; they are not synced between browsers or devices.
+
+| Key | Saved values |
+| --- | --- |
+| `tax-calc-state` | Salary, other income, deductions, monthly PF and professional tax amounts, whether PF and professional tax are included, age group, and selected tax regime |
+| `tax-theme` | Appearance preference: `auto`, `light`, or `dark` |
+
+The calculator restores these values when reopened and saves changes as you edit. To reset them, clear this app's site data or remove these keys from `localStorage` in the browser developer console. If browser storage is unavailable, the calculator still works but preferences won't persist.
 
 ## New regime (default, s.202)
 
@@ -75,4 +86,4 @@ Monthly in-hand uses the **selected** regime:
 
 Overall is that monthly figure × 12.
 
-![EMI Calc screenshot](screenshot.png)
+![Tax Calc screenshot](media/screenshot.png)
