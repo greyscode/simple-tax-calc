@@ -2,6 +2,8 @@
 
 Simple income-tax calculator for **tax year 2026–27** (1 April 2026 – 31 March 2027) under the Income-tax Act 2025. Open `index.html` in a browser. The appearance can follow the system setting or be set to light or dark mode.
 
+**Live app:** [greyscode.github.io/simple-tax-calc](https://greyscode.github.io/simple-tax-calc/)
+
 Not tax advice. Special-rate income (listed capital gains, crypto) is not modelled.
 
 ## Local storage
